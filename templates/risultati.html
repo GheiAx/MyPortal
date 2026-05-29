@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Risultati — {{ sessione.titolo }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">{{ sessione.titolo }}</h2>
+</div>
+
+<!-- Punteggio personale -->
+<div class="score-section">
+    <div class="score-card">
+        <p class="score-label">Il tuo punteggio</p>
+        <div class="score-number">
+            {{ sessione.punteggio }}<span class="score-total"> / {{ sessione.totale }}</span>
+        </div>
+        <p class="score-nickname">&#9670; {{ sessione.nickname }}</p>
+
+        {% set perc = (sessione.punteggio / sessione.totale * 100) | int if sessione.totale > 0 else 0 %}
+        <div class="score-bar-wrap">
+            <div class="score-bar" style="width: {{ perc }}%"></div>
+        </div>
+        <p class="score-perc">{{ perc }}%</p>
+
+        {% if perc == 100 %}
+            <p class="score-msg perfect">&#127881; Perfetto! Hai risposto correttamente a tutto!</p>
+        {% elif perc >= 70 %}
+            <p class="score-msg good">&#128293; Ottimo risultato!</p>
+        {% elif perc >= 40 %}
+            <p class="score-msg ok">&#128077; Niente male, puoi migliorare!</p>
+        {% else %}
+            <p class="score-msg low">&#128218; Riprova, ce la puoi fare!</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Classifica -->
+<div class="classifica-section">
+    <h3 class="section-title">&#9733; Classifica</h3>
+
+    <div class="classifica-table-wrap">
+        <table class="classifica-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nickname</th>
+                    <th>Punteggio</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in classifica %}
+                <tr class="{{ 'riga-tu' if s.nickname == sessione.nickname else '' }} {{ 'gold' if loop.index == 1 else 'silver' if loop.index == 2 else 'bronze' if loop.index == 3 else '' }}">
+                    <td class="pos">
+                        {% if loop.index == 1 %}&#127947;
+                        {% elif loop.index == 2 %}&#129352;
+                        {% elif loop.index == 3 %}&#129353;
+                        {% else %}{{ loop.index }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ s.nickname }}
+                        {% if s.nickname == sessione.nickname %}<span class="tu-badge">Tu</span>{% endif %}
+                    </td>
+                    <td class="punteggio-cell">{{ s.punteggio }} / {{ sessione.totale }}</td>
+                    <td class="data-cell">{{ s.data_gioco.strftime('%d/%m/%Y %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="risultati-actions">
+    <a href="/partecipa" class="btn btn-outline">&#9654; Gioca ancora</a>
+    <a href="/crea" class="btn btn-primary">&#43; Crea un quiz</a>
+</div>
+{% endblock %}

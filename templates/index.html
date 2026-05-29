@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Miei Progetti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo">PORTFOLIO</span>
+      <nav>
+        <a href="#progetti">Progetti</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-label">— Benvenuto</div>
+      <h1 class="hero-title">
+        I miei<br />
+        <span class="accent">Progetti</span>
+      </h1>
+      <p class="hero-sub">
+        Una raccolta di progetti sviluppati con passione.<br />
+        Esplora le demo qui sotto.
+      </p>
+      <div class="hero-line"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="progetti">
+      <div class="projects-grid">
+
+        <!-- Card 1: Webapp -->
+        <a href="/quiz" class="project-card" id="card-webapp">
+          <div class="card-number">01</div>
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="56" height="40" rx="4" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M4 22h56" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="13" cy="17" r="2" fill="currentColor"/>
+              <circle cx="21" cy="17" r="2" fill="currentColor"/>
+              <circle cx="29" cy="17" r="2" fill="currentColor"/>
+              <path d="M14 34l8 6-8 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 46h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">QuizApp</h2>
+            <p class="card-desc">
+              Crea quiz personalizzati con domande a risposta multipla o aperta.
+              Condividi un codice, sfida i tuoi amici e vedi la classifica finale.
+            </p>
+            <div class="card-tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Jinja2</span>
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+        <!-- Card 2: Teachable Machine -->
+        <a href="/teachable" class="project-card" id="card-teachable">
+          <div class="card-number">02</div>
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="20" r="10" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M12 52c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="20" r="4" fill="currentColor"/>
+              <path d="M46 28l4 4-4 4M18 28l-4 4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M50 32h6M8 32h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h2 class="card-title">Teachable Machine</h2>
+            <p class="card-desc">
+              Progetto di machine learning con Google Teachable Machine. 
+              Classificazione in tempo reale tramite webcam e JavaScript.
+            </p>
+            <div class="card-tags">
+              <span class="tag">AI / ML</span>
+              <span class="tag">TensorFlow.js</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="about-inner">
+        <p class="about-label">— Stack tecnologico</p>
+        <div class="tech-list">
+          <div class="tech-item"><span>Python</span></div>
+          <div class="tech-item"><span>FastAPI</span></div>
+          <div class="tech-item"><span>MySQL</span></div>
+          <div class="tech-item"><span>XAMPP</span></div>
+          <div class="tech-item"><span>JavaScript</span></div>
+          <div class="tech-item"><span>Uvicorn</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sviluppato con FastAPI + Uvicorn &mdash; 2025</p>
+  </footer>
+</body>
+</html>

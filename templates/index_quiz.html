@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}QuizApp — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+        <span class="hero-eyebrow">Benvenuto su</span>
+        <h1 class="hero-title">Quiz<span class="accent">App</span></h1>
+        <p class="hero-sub">Crea quiz personalizzati, condividili con un codice e sfida i tuoi amici. Domande a risposta multipla o aperta.</p>
+        <div class="hero-actions">
+            <a href="/crea" class="btn btn-primary">
+                <span class="btn-icon">&#43;</span> Crea un Quiz
+            </a>
+            <a href="/partecipa" class="btn btn-outline">
+                <span class="btn-icon">&#9654;</span> Partecipa
+            </a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="float-card fc1">
+            <span class="fc-label">Domanda 3/8</span>
+            <span class="fc-text">Qual è la capitale della Francia?</span>
+            <span class="fc-opt correct">&#10003; Parigi</span>
+        </div>
+        <div class="float-card fc2">
+            <span class="fc-label">Punteggio</span>
+            <span class="fc-score">7 <small>/ 10</small></span>
+        </div>
+        <div class="float-card fc3">
+            <span class="fc-label">Codice Quiz</span>
+            <span class="fc-code">X7K2AB</span>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <div class="feature-icon">&#9998;</div>
+        <h3>Crea</h3>
+        <p>Aggiungi domande a risposta multipla o aperta. Il quiz riceve un codice univoco da condividere.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">&#9654;</div>
+        <h3>Gioca</h3>
+        <p>Inserisci il codice e il tuo nickname per partecipare. Nessuna registrazione richiesta.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">&#9733;</div>
+        <h3>Classifica</h3>
+        <p>Al termine vedi il tuo punteggio e la classifica dei migliori 10 partecipanti.</p>
+    </div>
+</section>
+{% endblock %}

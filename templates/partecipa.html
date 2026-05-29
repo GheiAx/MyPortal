@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Partecipa a un Quiz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Partecipa a un <span class="accent">Quiz</span></h2>
+    <p class="page-sub">Inserisci il codice che ti è stato condiviso e scegli il tuo nickname.</p>
+</div>
+
+<div class="card-center">
+    <div class="card">
+
+        {% if errore %}
+        <div class="alert alert-error">
+            <span>&#9888;</span> {{ errore }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="/partecipa" class="form">
+            <div class="form-group">
+                <label for="nickname">Il tuo nickname</label>
+                <input
+                    type="text"
+                    id="nickname"
+                    name="nickname"
+                    placeholder="es. SuperMario99"
+                    maxlength="50"
+                    required
+                    autofocus
+                >
+            </div>
+            <div class="form-group">
+                <label for="codice">Codice del quiz</label>
+                <input
+                    type="text"
+                    id="codice"
+                    name="codice"
+                    placeholder="es. AB3X7K"
+                    maxlength="8"
+                    required
+                    style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 1.3rem;"
+                >
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                Inizia &#9654;
+            </button>
+        </form>
+    </div>
+
+    <p class="card-bottom-link">
+        Vuoi creare il tuo quiz? <a href="/crea">Crea qui &rarr;</a>
+    </p>
+</div>
+{% endblock %}

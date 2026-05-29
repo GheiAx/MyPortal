@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Crea Quiz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Crea un nuovo <span class="accent">Quiz</span></h2>
+    <p class="page-sub">Dai un titolo al tuo quiz. Dopo potrai aggiungere tutte le domande che vuoi.</p>
+</div>
+
+<div class="card-center">
+    <div class="card">
+        <form method="post" action="/crea" class="form">
+            <div class="form-group">
+                <label for="titolo">Titolo del quiz</label>
+                <input
+                    type="text"
+                    id="titolo"
+                    name="titolo"
+                    placeholder="es. Capitali del mondo, Storia romana…"
+                    required
+                    autofocus
+                >
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                Crea e aggiungi domande &rarr;
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

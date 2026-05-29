@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Aggiungi Domande — {{ quiz.titolo }}{% endblock %}
+ 
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">{{ quiz.titolo }}</h2>
+    <div class="quiz-code-badge">
+        Codice: <strong>{{ quiz.codice }}</strong>
+        <span class="copy-hint">Condividi questo codice per far partecipare i tuoi amici!</span>
+    </div>
+</div>
+ 
+<div class="editor-layout">
+ 
+    <!-- Colonna sinistra: form nuova domanda -->
+    <div class="editor-form">
+        <div class="card">
+            <h3 class="card-title">Nuova domanda</h3>
+            <form method="post" action="/aggiungi-domanda/{{ quiz.id }}" class="form" id="form-domanda">
+                <div class="form-group">
+                    <label for="testo">Testo della domanda</label>
+                    <textarea id="testo" name="testo" rows="3" placeholder="Scrivi la domanda…" required></textarea>
+                </div>
+ 
+                <div class="form-group">
+                    <label>Tipo di risposta</label>
+                    <div class="tipo-toggle">
+                        <label class="tipo-option">
+                            <input type="radio" name="tipo" value="multipla" checked onchange="toggleTipo(this.value)">
+                            <span>Risposta multipla</span>
+                        </label>
+                        <label class="tipo-option">
+                            <input type="radio" name="tipo" value="aperta" onchange="toggleTipo(this.value)">
+                            <span>Risposta aperta</span>
+                        </label>
+                    </div>
+                </div>
+ 
+                <!-- Sezione risposta multipla -->
+                <div id="sezione-multipla">
+                    <p class="form-hint">Inserisci le opzioni e seleziona quella corretta.</p>
+                    <div class="opzioni-lista">
+                        <div class="opzione-row">
+                            <input type="radio" name="corretta_idx" value="0" checked>
+                            <input type="text" name="opzione_0" placeholder="Opzione A" required>
+                        </div>
+                        <div class="opzione-row">
+                            <input type="radio" name="corretta_idx" value="1">
+                            <input type="text" name="opzione_1" placeholder="Opzione B" required>
+                        </div>
+                        <div class="opzione-row">
+                            <input type="radio" name="corretta_idx" value="2">
+                            <input type="text" name="opzione_2" placeholder="Opzione C (opzionale)">
+                        </div>
+                        <div class="opzione-row">
+                            <input type="radio" name="corretta_idx" value="3">
+                            <input type="text" name="opzione_3" placeholder="Opzione D (opzionale)">
+                        </div>
+                    </div>
+                    <p class="form-hint">&#9679; Il pallino a sinistra indica la risposta corretta.</p>
+                </div>
+ 
+                <!-- Sezione risposta aperta -->
+                <div id="sezione-aperta" style="display:none;">
+                    <div class="form-group">
+                        <label for="risposta_aperta">Risposta corretta</label>
+                        <input type="text" id="risposta_aperta" name="risposta_aperta" placeholder="es. Parigi">
+                        <small class="form-hint">Il confronto ignora maiuscole/minuscole e punteggiatura.</small>
+                    </div>
+                </div>
+ 
+                <button type="submit" class="btn btn-primary btn-full">
+                    &#43; Aggiungi domanda
+                </button>
+            </form>
+        </div>
+    </div>
+ 
+    <!-- Colonna destra: lista domande aggiunte -->
+    <div class="editor-list">
+        <div class="card">
+            <h3 class="card-title">
+                Domande aggiunte
+                <span class="badge">{{ domande | length }}</span>
+            </h3>
+ 
+            {% if domande %}
+                <ul class="domande-lista">
+                    {% for d in domande %}
+                    <li class="domanda-item">
+                        <div class="domanda-header">
+                            <span class="domanda-num">{{ loop.index }}</span>
+                            <span class="domanda-tipo-tag {{ d.tipo }}">{{ d.tipo }}</span>
+                        </div>
+                        <p class="domanda-testo">{{ d.testo }}</p>
+                        {% if d.opzioni %}
+                        <ul class="domanda-opzioni-preview">
+                            {% for op in d.opzioni %}
+                            <li class="{{ 'op-corretta' if op.corretta else '' }}">
+                                {{ '&#10003; ' if op.corretta else '&#9643; ' }}{{ op.testo }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                        <form method="post" action="/elimina-domanda/{{ d.id }}" class="form-inline">
+                            <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Eliminare questa domanda?')">&#128465; Elimina</button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                </ul>
+ 
+                <div class="editor-done">
+                    <p>Il quiz è pronto! Condividi il codice <strong>{{ quiz.codice }}</strong> per farlo giocare.</p>
+                    <a href="/partecipa" class="btn btn-outline">Prova a partecipare &rarr;</a>
+                </div>
+ 
+            {% else %}
+                <div class="empty-state">
+                    <span class="empty-icon">&#9998;</span>
+                    <p>Nessuna domanda ancora.<br>Aggiungine una dal form!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+ 
+</div>
+ 
+<script>
+function toggleTipo(valore) {
+    const multipla = document.getElementById('sezione-multipla');
+    const aperta   = document.getElementById('sezione-aperta');
+    const op0 = document.querySelector('[name="opzione_0"]');
+    const op1 = document.querySelector('[name="opzione_1"]');
+    const raperta = document.getElementById('risposta_aperta');
+ 
+    if (valore === 'multipla') {
+        multipla.style.display = 'block';
+        aperta.style.display   = 'none';
+        op0.required = true;
+        op1.required = true;
+        raperta.required = false;
+    } else {
+        multipla.style.display = 'none';
+        aperta.style.display   = 'block';
+        op0.required = false;
+        op1.required = false;
+        raperta.required = true;
+    }
+}
+</script>
+{% endblock %}

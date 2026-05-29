@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.titolo }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">{{ quiz.titolo }}</h2>
+    <p class="page-sub">Giocatore: <strong class="accent">{{ nickname }}</strong> &mdash; {{ domande | length }} domande</p>
+</div>
+
+<form method="post" action="/gioca/{{ quiz.id }}?nickname={{ nickname }}" class="quiz-form" id="quiz-form">
+
+    {% for d in domande %}
+    <div class="quiz-domanda-card" id="domanda-{{ loop.index }}">
+        <div class="quiz-domanda-header">
+            <span class="quiz-num">{{ loop.index }} / {{ domande | length }}</span>
+            <span class="quiz-tipo-tag {{ d.tipo }}">{{ d.tipo }}</span>
+        </div>
+        <p class="quiz-domanda-testo">{{ d.testo }}</p>
+
+        {% if d.tipo == 'multipla' %}
+        <div class="quiz-opzioni">
+            {% for op in d.opzioni %}
+            <label class="quiz-opzione">
+                <input type="radio" name="domanda_{{ d.id }}" value="{{ op.id }}" required>
+                <span class="opzione-lettera">{{ ['A','B','C','D'][loop.index0] }}</span>
+                <span class="opzione-testo">{{ op.testo }}</span>
+            </label>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="quiz-aperta">
+            <input
+                type="text"
+                name="domanda_{{ d.id }}"
+                placeholder="Scrivi la tua risposta…"
+                required
+                class="input-aperta"
+                autocomplete="off"
+            >
+            <small class="form-hint">Maiuscole e punteggiatura non contano.</small>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <input type="hidden" name="nickname" value="{{ nickname }}">
+    <!-- Campo hidden: il timer JS scrive qui il tempo prima del submit -->
+    <input type="hidden" name="tempo_secondi" id="tempo_secondi" value="">
+
+    <div class="quiz-submit-area">
+        <button type="submit" class="btn btn-primary btn-large" id="btn-consegna">
+            Consegna e vedi il punteggio &#9654;
+        </button>
+    </div>
+
+</form>
+
+<script>
+/* ── Timer nascosto ─────────────────────────────────────────────────────────
+   Parte quando la pagina è caricata, si ferma al click del pulsante consegna.
+   Il tempo (in secondi con decimali) viene scritto nel campo hidden
+   e inviato insieme alle risposte.
+────────────────────────────────────────────────────────────────────────── */
+const _startTime = performance.now();
+
+document.getElementById('btn-consegna').addEventListener('click', function(e) {
+    const elapsed = ((performance.now() - _startTime) / 1000).toFixed(3);
+    document.getElementById('tempo_secondi').value = elapsed;
+    // La conferma viene mostrata DOPO aver scritto il tempo
+    if (!confirm('Sei sicuro di voler consegnare il quiz?')) {
+        e.preventDefault();
+    }
+});
+
+/* ── Evidenzia la scelta selezionata ──────────────────────────────────── */
+document.querySelectorAll('.quiz-opzione input[type=radio]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        const gruppo = document.querySelectorAll('input[name="' + this.name + '"]');
+        gruppo.forEach(function(r) {
+            r.closest('.quiz-opzione').classList.remove('selected');
+        });
+        this.closest('.quiz-opzione').classList.add('selected');
+    });
+});
+</script>
+{% endblock %}
